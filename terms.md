@@ -1,21 +1,15 @@
-Terms of Service for TweetPulse Political Trends Project
+# Terms of Use — TweetPulse
 
-1. Purpose
-This application is created for academic research purposes to analyze political sentiment on Twitter.
+TweetPulse is provided for research and educational exploration of political discourse using natural language processing and machine learning.
 
-2. Data Usage
-- Data collected will be used solely for academic research
-- No personal information will be stored or shared
-- Tweet data will be analyzed in aggregate form only
+## Software licence
 
-3. User Privacy
-- Only public tweets will be collected and analyzed
-- No private user information will be stored
-- Data will be deleted after project completion
+The software is licensed under the MIT License. See [LICENSE](LICENSE) for the applicable permissions and conditions. This licence does not grant rights to third-party datasets or social media content.
 
-4. Limitations
-- This service is for academic research only
-- No commercial use is permitted
-- No redistribution of collected data is allowed
+## Dataset use
 
-Last updated: December 30, 2024
+Users are responsible for obtaining datasets lawfully and complying with applicable privacy, copyright, data protection and platform requirements. The software does not collect data from social media automatically.
+
+## Research limitations
+
+Sentiment labels are generated using TextBlob and may be inaccurate. The outputs are not a representative measure of public opinion or a substitute for independently validated research. The software is provided without warranty as described in the MIT License.

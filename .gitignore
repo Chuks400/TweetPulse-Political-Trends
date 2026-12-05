@@ -169,3 +169,8 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Local datasets and generated outputs
+Political_tweets.csv
+visualizations/
+.idea/
