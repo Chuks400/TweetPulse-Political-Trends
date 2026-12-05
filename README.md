@@ -1,134 +1,47 @@
 # TweetPulse — Political Tweet Analysis
 
-TweetPulse is a Python-based Natural Language Processing (NLP) and machine learning project designed to explore political discussions on social media through sentiment analysis, topic modelling and data visualization.
+Academic Python/NLP project by **Chukwu John Okike**. This repository now contains a **reconstruction of the Python script from screenshots** supplied by the author. The original source file and `Political_tweets.csv` were not available for byte-for-byte recovery. This is not a live social-media monitoring service.
 
-Developed by **Chukwu John Okike**, the project investigates how machine learning techniques can be used to identify discussion patterns, classify sentiments and understand relationships between topics and opinions expressed online.
+## What it does
 
-## Key Features
+- Cleans English-language tweet text (links, mentions, punctuation, stopwords, lemmatization).
+- Finds four topics using count-vectorized Latent Dirichlet Allocation (LDA).
+- Produces positive, neutral or negative **TextBlob-derived** sentiment labels.
+- Compares Logistic Regression, Multinomial Naive Bayes and Random Forest with cross-validation.
+- Saves five charts: confusion matrix, sentiment distribution, topic distribution, sentiment-score boxplot and topic-versus-sentiment chart.
 
-- Text preprocessing, tokenization, stopword removal and lemmatization.
-- Sentiment classification into positive, neutral and negative categories.
-- Topic modelling using Latent Dirichlet Allocation (LDA).
-- Feature extraction using TF-IDF.
-- Machine learning model training, comparison and hyperparameter optimization.
-- Performance evaluation using precision, recall, F1-score and confusion matrices.
-- Data visualization and topic-sentiment analysis.
-
-## Technologies Used
-
-- Python
-- Pandas
-- Scikit-learn
-- NLTK
-- TextBlob
-- Matplotlib
-
-## Machine Learning Models
-
-The project implements and compares three classification algorithms:
-
-- Logistic Regression
-- Multinomial Naive Bayes
-- Random Forest
-
-GridSearchCV and cross-validation are used to optimize model parameters and select the best-performing classifier.
-
-## Experimental Results
-
-The initial experiment analyzed 1,000 tweets, producing the following sentiment distribution:
-
-| Sentiment | Number of Tweets | Percentage |
-|---|---:|---:|
-| Neutral | 534 | 53.4% |
-| Positive | 312 | 31.2% |
-| Negative | 154 | 15.4% |
-| Total | 1,000 | 100% |
-
-Random Forest achieved the highest cross-validation score among the three evaluated models, with approximately 72% test accuracy against automatically generated sentiment labels.
-
-## Data Visualizations
-
-The project generates five visualizations:
-
-1. Confusion Matrix
-2. Sentiment Distribution
-3. Topic Distribution
-4. Sentiment Score Distribution
-5. Topic-Sentiment Relationship
-
-These visualizations help interpret model performance, sentiment patterns and relationships between identified topics.
-
-## Installation and Usage
-
-### 1. Clone the repository
+## Setup (Python 3.10+)
 
 ```bash
-git clone https://github.com/Chuks400/TweetPulse-Political-Trends.git
-cd TweetPulse-Political-Trends
-```
-
-### 2. Install dependencies
-
-Python 3.10 or later is recommended.
-
-```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 3. Prepare the dataset
-
-Provide a CSV dataset named `Political_tweets.csv` containing a `text` column with English-language tweets.
-
-The original dataset is not included in this repository.
-
-### 4. Run the program
-
-```bash
 python PoliticalTrends.py --data Political_tweets.csv --sample-size 1000
 ```
 
-Generated charts are saved in the `visualizations/` directory.
+The CSV must have a `text` column and enough nonempty English tweets for model training. First execution may download the NLTK stopwords and WordNet resources; internet access is required for that step. Run from the repository directory.
 
-An internet connection may be required during the initial execution to download NLTK resources.
+For a smaller test with your own CSV:
 
-## Research Applications
+```bash
+python PoliticalTrends.py --data my_tweets.csv --sample-size 100 --output-dir visualizations
+```
 
-- Social media sentiment analysis
-- Political discourse analysis
-- Public opinion research
-- Social and political topic discovery
-- Natural language processing research
-- Machine learning classification experiments
+Results appear under `visualizations/`. The program does not export raw tweets or user identities. Add `Political_tweets.csv` and `visualizations/` to `.gitignore` before committing changes.
 
-## Limitations
+## Important evaluation limitations
 
-The project uses TextBlob-generated sentiment labels rather than independently human-annotated data. Therefore, classification performance measures agreement with these labels.
+The reported classifier metrics measure agreement with automatic TextBlob labels, **not verified accuracy against human sentiment annotations**. To measure actual political sentiment classification, use independently labelled held-out examples. This reconstruction also moves TF-IDF inside the classification pipeline to avoid cross-validation data leakage and uses count vectors for LDA. Consequently, its results may differ from the historical screenshots and report. The original source data is not included; this repository cannot reproduce the precise historical percentages from screenshots without it.
 
-Results may vary depending on the dataset, preprocessing methods and software versions. The analyzed tweets should not be considered representative of the general population.
+The screenshot demonstrated a historical run on 1,000 rows: 53.4% neutral, 31.2% positive, 15.4% negative; best model Random Forest, test accuracy ~0.72. These are **historical observed outputs, not a claim of independent reproduction**. The accompanying PDF report contains slightly different metrics; it has not been uploaded or treated as a definitive benchmark.
 
-The project focuses on offline dataset analysis and does not include real-time social media monitoring or automated data collection.
+## Scope & licence
 
-## Future Improvements
+For research and educational exploration. No scraping or real-time collection is included. Existing MIT licence and repository policies remain unchanged.
 
-- Integration of transformer-based models such as BERT.
-- Multilingual sentiment analysis.
-- Larger and more diverse datasets.
-- Human-annotated sentiment evaluation.
-- Interactive analytics dashboard.
-- Time-based topic and sentiment analysis.
+## Optional synthetic smoke test
 
-## Privacy and Ethics
+Run `python tests/smoke_test.py`. It uses temporary invented text and does **not** validate historical accuracy or NLTK preprocessing.
 
-This project is intended for academic research and educational purposes. Users are responsible for ensuring that their datasets comply with applicable privacy, copyright and data protection requirements.
-
-## Author
-
-**Chukwu John Okike**
-
-Computer Science and Technology | Artificial Intelligence | Cybersecurity | Natural Language Processing
-
-GitHub: [Chuks400](https://github.com/Chuks400)
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+Before uploading the code to GitHub, append the contents of `GITIGNORE_ADDITIONS.txt` (excluding its comment lines) to the existing `.gitignore` rather than replacing that file.
