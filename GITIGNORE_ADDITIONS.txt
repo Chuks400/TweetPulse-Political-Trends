@@ -1,5 +1,0 @@
-# Add the following lines to the END of the repository's existing .gitignore.
-# Do not replace the current .gitignore file.
-Political_tweets.csv
-visualizations/
-.idea/
